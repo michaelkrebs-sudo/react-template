@@ -1,31 +1,50 @@
 /**
  * FILE: src/components/Header.tsx
- * DESCRIPTION: Navigation header component for professional consulting business website
- * PURPOSE: Displays company branding (logo), navigation links, language selector, and login button.
- *          Responsive design with mobile menu for small screens.
+ * DESCRIPTION: Navigation header component with authentication support
+ * PURPOSE: Displays company branding, navigation links, language selector, user status, and auth buttons
+ *          Responsive design with mobile menu for small screens
  * DEPENDENCIES:
  *   - React (useState hook)
- *   - lucide-react (User, Menu icons)
+ *   - lucide-react (User, Menu, LogOut icons)
+ *   - useAuth hook (@/context/AuthContext)
  *   - LanguageSelector component (@/components/LanguageSelector)
- *   - Tailwind CSS for styling
+ *   - next/link, next/navigation
+ *   - Tailwind CSS
  * FEATURES:
  *   - Company branding with logo
  *   - Responsive navigation (desktop menu and mobile hamburger)
  *   - Language selector for EN/DE/ES
- *   - Login and Get Started buttons
+ *   - User authentication status display
+ *   - Logout button when authenticated
+ *   - Login/Sign up links when not authenticated
  *   - Mobile menu toggle
- * LAST MODIFIED: 2026-01-06
- * MODIFIED BY: Consulting Business Implementation
+ * LAST MODIFIED: January 6, 2026
  */
 
 'use client'
 
-import { User, Menu } from 'lucide-react'
+import { User, Menu, LogOut } from 'lucide-react'
 import { useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import LanguageSelector from './LanguageSelector'
+import { useAuth } from '@/context/AuthContext'
+import { useLanguage } from '@/i18n/useLanguage'
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { user, logout } = useAuth()
+  const router = useRouter()
+  const { t } = useLanguage()
+
+  const handleLogout = async () => {
+    try {
+      await logout()
+      router.push('/')
+    } catch (error) {
+      console.error('Logout failed:', error)
+    }
+  }
 
   return (
     <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
@@ -43,14 +62,37 @@ export default function Header() {
           <a href="#" className="text-sm lg:text-base text-slate-600 hover:text-slate-900 transition">Contact</a>
         </nav>
 
-        {/* Right Side - Language & Sign In */}
+        {/* Right Side - Language & Auth */}
         <div className="flex gap-2 sm:gap-3 items-center">
           <div className="hidden sm:block">
             <LanguageSelector />
           </div>
-          <button className="p-2 text-slate-900 hover:bg-slate-100 rounded-lg transition-colors" title="Sign In">
-            <User size={24} />
-          </button>
+          
+          {user ? (
+            <>
+              {/* User Profile Display */}
+              <div className="hidden sm:flex items-center gap-2 px-3 py-2 bg-slate-100 rounded-lg">
+                <User size={18} className="text-slate-600" />
+                <span className="text-sm text-slate-700 truncate max-w-xs">{user.email}</span>
+              </div>
+              
+              {/* Logout Button */}
+              <button
+                onClick={handleLogout}
+                className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                title="Logout"
+              >
+                <LogOut size={24} />
+              </button>
+            </>
+          ) : (
+            <Link href="/login">
+              <button className="p-2 text-slate-900 hover:bg-slate-100 rounded-lg transition-colors" title="Sign In">
+                <User size={24} />
+              </button>
+            </Link>
+          )}
+          
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -70,6 +112,31 @@ export default function Header() {
             <a href="#" className="text-slate-600 hover:text-slate-900 py-2 transition">Pricing</a>
             <a href="#" className="text-slate-600 hover:text-slate-900 py-2 transition">About</a>
             <a href="#" className="text-slate-600 hover:text-slate-900 py-2 transition">Contact</a>
+            
+            {/* Mobile Auth Section */}
+            {user && (
+              <div className="border-t border-slate-200 pt-3 mt-3">
+                <div className="text-xs text-slate-500 mb-2">{t('login.signedInAs') || 'Signed in as'}</div>
+                <p className="text-sm font-medium text-slate-900 mb-3 truncate">{user.email}</p>
+                <button
+                  onClick={handleLogout}
+                  className="w-full text-left text-sm text-red-600 hover:text-red-700 py-2 transition"
+                >
+                  {t('login.logout') || 'Sign out'}
+                </button>
+              </div>
+            )}
+            
+            {!user && (
+              <div className="border-t border-slate-200 pt-3 mt-3">
+                <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
+                  <span className="text-slate-600 hover:text-slate-900 py-2 block transition">
+                    {t('header.login') || 'Sign In'}
+                  </span>
+                </Link>
+              </div>
+            )}
+            
             <div className="border-t border-slate-200 pt-3 mt-3 sm:hidden">
               <LanguageSelector />
             </div>
