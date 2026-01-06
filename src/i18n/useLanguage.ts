@@ -36,7 +36,15 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
  * Wraps application and provides language context to all children
  */
 export function LanguageProvider({ children }: { children: ReactNode }): React.ReactNode {
-  const [language, setLanguage] = useState<Language>(() => getInitialLanguage())
+  const [language, setLanguage] = useState<Language>('en')
+  const [isHydrated, setIsHydrated] = useState(false)
+
+  // Initialize language from localStorage/browser after hydration
+  React.useEffect(() => {
+    const initialLanguage = getInitialLanguage()
+    setLanguage(initialLanguage)
+    setIsHydrated(true)
+  }, [])
 
   const changeLanguage = (newLanguage: Language): void => {
     setLanguage(newLanguage)

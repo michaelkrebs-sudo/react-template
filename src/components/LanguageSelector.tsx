@@ -25,7 +25,13 @@ const LANGUAGE_NAMES: Record<Language, string> = {
 export default function LanguageSelector() {
   const { language, changeLanguage } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
+  const [isHydrated, setIsHydrated] = useState(false)
   const dropdownRef = React.useRef<HTMLDivElement>(null)
+
+  // Only render interactive content after hydration
+  React.useEffect(() => {
+    setIsHydrated(true)
+  }, [])
 
   // Close dropdown when clicking outside
   React.useEffect(() => {
@@ -42,6 +48,16 @@ export default function LanguageSelector() {
   const handleLanguageChange = (lang: Language) => {
     changeLanguage(lang)
     setIsOpen(false)
+  }
+
+  // Render a static version on the server to avoid hydration mismatch
+  if (!isHydrated) {
+    return (
+      <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 text-slate-700 font-medium">
+        <span className="text-lg">🌐</span>
+        <span>English</span>
+      </div>
+    )
   }
 
   return (
