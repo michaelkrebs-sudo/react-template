@@ -37,13 +37,9 @@ export default function Header() {
   const router = useRouter()
   const { t } = useLanguage()
 
-  const handleLogout = async () => {
-    try {
-      await logout()
-      router.push('/')
-    } catch (error) {
-      console.error('Logout failed:', error)
-    }
+  const handleLogout = () => {
+    // Simply navigate to goodbye page - logout will happen there
+    router.replace('/goodbye');
   }
 
   return (

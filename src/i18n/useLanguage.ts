@@ -62,6 +62,11 @@ export function LanguageProvider({ children }: { children: ReactNode }): React.R
     t,
   }
 
+  // Don't render children until hydration is complete to prevent flash of wrong language
+  if (!isHydrated) {
+    return null
+  }
+
   return React.createElement(
     LanguageContext.Provider,
     { value },

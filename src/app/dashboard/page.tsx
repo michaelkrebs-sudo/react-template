@@ -22,7 +22,7 @@ export default function DashboardPage() {
   useEffect(() => {
     // Redirect to login if not authenticated
     if (!loading && !user) {
-      router.push('/login');
+      router.replace('/login');
     }
   }, [user, loading, router]);
 

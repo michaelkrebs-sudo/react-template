@@ -111,7 +111,7 @@ export default function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder={t('login.passwordPlaceholder') || 'Enter your password'}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+            className="w-full px-4 py-2 text-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
             disabled={loading}
           />
           <button
@@ -139,11 +139,21 @@ export default function LoginForm() {
         {loading ? (t('login.loggingIn') || 'Logging in...') : (t('login.submit') || 'Sign In')}
       </button>
 
-      {/* Forgot Password Link */}
-      <div className="mt-4 text-center">
-        <a href="#" className="text-sm text-blue-600 hover:text-blue-700">
-          {t('login.forgotPassword') || 'Forgot your password?'}
-        </a>
+      {/* Links Section */}
+      <div className="mt-4 space-y-2 text-center">
+        <div>
+          <a href="#" className="text-sm text-blue-600 hover:text-blue-700">
+            {t('login.forgotPassword') || 'Forgot your password?'}
+          </a>
+        </div>
+        <div className="pt-2 border-t border-gray-200">
+          <p className="text-sm text-gray-600">
+            {t('login.noAccount') || "Don't have an account?"}{' '}
+            <a href="/register" className="text-blue-600 hover:text-blue-700 font-semibold">
+              {t('login.signUp') || 'Sign Up'}
+            </a>
+          </p>
+        </div>
       </div>
     </form>
   );
