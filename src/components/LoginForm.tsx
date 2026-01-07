@@ -11,7 +11,8 @@
 
 import React, { useState } from 'react';
 import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
+import { doc, getDoc } from 'firebase/firestore';
 import { useLanguage } from '@/i18n/useLanguage';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, Eye, EyeOff, Loader } from 'lucide-react';
@@ -49,8 +50,6 @@ export default function LoginForm() {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       
       // Get user document from Firestore to check role
-      const { doc, getDoc } = await import('firebase/firestore');
-      const { db } = await import('@/lib/firebase');
       const userDoc = await getDoc(doc(db, 'users', userCredential.user.uid));
       const userRole = userDoc.data()?.role || 'user';
       
