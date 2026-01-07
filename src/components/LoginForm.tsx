@@ -49,13 +49,19 @@ export default function LoginForm() {
       // Sign in with Firebase
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       console.log('✓ Firebase Login successful:', userCredential.user.email);
+      console.log('🔐 User UID:', userCredential.user.uid);
       
       // Get user document from Firestore to check role
       console.log('🔍 Fetching user document from Firestore...');
       const userDoc = await getDoc(doc(db, 'users', userCredential.user.uid));
+      console.log('📄 User document exists:', userDoc.exists());
       console.log('📄 User document data:', userDoc.data());
       const userRole = userDoc.data()?.role || 'user';
-      console.log('👤 User role:', userRole);
+      console.log('👤 User role (raw):', userDoc.data()?.role);
+      console.log('👤 User role (assigned):', userRole);
+      console.log('👤 Role type:', typeof userRole);
+      console.log('👤 Is admin check (===):', userRole === 'admin');
+      console.log('👤 Is admin check (===, trim):', userRole?.trim() === 'admin');
       
       // Clear form
       setEmail('');
@@ -63,14 +69,20 @@ export default function LoginForm() {
       setError('');
       
       // Redirect based on user role
-      console.log('🚀 Redirecting user...');
-      if (userRole === 'admin') {
-        console.log('→ Admin detected, redirecting to /admin');
-        router.push('/admin');
-      } else {
-        console.log('→ Regular user, redirecting to /dashboard');
-        router.push('/dashboard');
-      }
+      console.log('🚀 About to redirect...');
+      console.log('🚀 Condition check: userRole === "admin" →', userRole === 'admin');
+      
+      // Use setTimeout to prevent Fast Refresh interruption
+      setTimeout(() => {
+        if (userRole === 'admin') {
+          console.log('→ ADMIN detected, calling router.replace("/admin")');
+          router.replace('/admin');
+        } else {
+          console.log('→ REGULAR USER, calling router.replace("/dashboard")');
+          router.replace('/dashboard');
+        }
+        console.log('🚀 Redirect call completed');
+      }, 100);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Login failed';
       console.error('❌ Login error:', errorMessage);
