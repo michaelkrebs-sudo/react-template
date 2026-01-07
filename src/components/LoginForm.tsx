@@ -48,10 +48,14 @@ export default function LoginForm() {
 
       // Sign in with Firebase
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      console.log('✓ Firebase Login successful:', userCredential.user.email);
       
       // Get user document from Firestore to check role
+      console.log('🔍 Fetching user document from Firestore...');
       const userDoc = await getDoc(doc(db, 'users', userCredential.user.uid));
+      console.log('📄 User document data:', userDoc.data());
       const userRole = userDoc.data()?.role || 'user';
+      console.log('👤 User role:', userRole);
       
       // Clear form
       setEmail('');
@@ -59,13 +63,17 @@ export default function LoginForm() {
       setError('');
       
       // Redirect based on user role
+      console.log('🚀 Redirecting user...');
       if (userRole === 'admin') {
+        console.log('→ Admin detected, redirecting to /admin');
         router.push('/admin');
       } else {
+        console.log('→ Regular user, redirecting to /dashboard');
         router.push('/dashboard');
       }
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Login failed';
+      console.error('❌ Login error:', errorMessage);
       
       // Handle specific Firebase errors
       if (errorMessage.includes('user-not-found')) {
