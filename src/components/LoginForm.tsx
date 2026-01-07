@@ -46,15 +46,25 @@ export default function LoginForm() {
       }
 
       // Sign in with Firebase
-      await signInWithEmailAndPassword(auth, email, password);
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      
+      // Get user document from Firestore to check role
+      const { doc, getDoc } = await import('firebase/firestore');
+      const { db } = await import('@/lib/firebase');
+      const userDoc = await getDoc(doc(db, 'users', userCredential.user.uid));
+      const userRole = userDoc.data()?.role || 'user';
       
       // Clear form
       setEmail('');
       setPassword('');
       setError('');
       
-      // Redirect to dashboard
-      router.push('/dashboard');
+      // Redirect based on user role
+      if (userRole === 'admin') {
+        router.push('/admin');
+      } else {
+        router.push('/dashboard');
+      }
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Login failed';
       
