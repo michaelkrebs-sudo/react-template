@@ -31,7 +31,11 @@ import LanguageSelector from './LanguageSelector'
 import { useAuth } from '@/context/AuthContext'
 import { useLanguage } from '@/i18n/useLanguage'
 
-export default function Header() {
+interface HeaderProps {
+  hideLanguageSelector?: boolean
+}
+
+export default function Header({ hideLanguageSelector = false }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { user, logout } = useAuth()
   const router = useRouter()
@@ -60,9 +64,11 @@ export default function Header() {
 
         {/* Right Side - Language & Auth */}
         <div className="flex gap-2 sm:gap-3 items-center">
-          <div className="hidden sm:block">
-            <LanguageSelector />
-          </div>
+          {!hideLanguageSelector && (
+            <div className="hidden sm:block">
+              <LanguageSelector />
+            </div>
+          )}
           
           {user ? (
             <>
@@ -133,9 +139,11 @@ export default function Header() {
               </div>
             )}
             
-            <div className="border-t border-slate-200 pt-3 mt-3 sm:hidden">
-              <LanguageSelector />
-            </div>
+            {!hideLanguageSelector && (
+              <div className="border-t border-slate-200 pt-3 mt-3 sm:hidden">
+                <LanguageSelector />
+              </div>
+            )}
           </nav>
         </div>
       )}

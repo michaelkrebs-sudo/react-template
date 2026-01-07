@@ -11,9 +11,11 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { FileText, Settings } from 'lucide-react';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -103,11 +105,34 @@ export default function DashboardPage() {
 
           {/* Coming Soon Features */}
           <div className="mt-12">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Coming Soon</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {['Project Management', 'Team Collaboration', 'Analytics'].map((feature) => (
-                <div key={feature} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 text-center">
-                  <p className="text-gray-600 mb-2">{feature}</p>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Quick Actions</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Maintain My Data Tile */}
+              <Link href="/dashboard/my-data" className="h-full">
+                <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow h-full flex flex-col justify-between cursor-pointer">
+                  <div>
+                    <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mb-4">
+                      <FileText className="w-6 h-6 text-blue-600" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                      Maintain My Data
+                    </h3>
+                    <p className="text-gray-600 text-sm">
+                      Manage your personal and business information, including address, shipping address, and VAT number
+                    </p>
+                  </div>
+                  <span className="inline-block mt-4 text-blue-600 font-medium text-sm hover:text-blue-700">
+                    Open →
+                  </span>
+                </div>
+              </Link>
+
+              {/* Placeholder Tiles */}
+              {['Project Management', 'Team Collaboration'].map((feature) => (
+                <div key={feature} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 text-center h-full flex flex-col justify-between">
+                  <div>
+                    <p className="text-gray-600 mb-2">{feature}</p>
+                  </div>
                   <p className="text-sm text-gray-400">Coming Soon</p>
                 </div>
               ))}

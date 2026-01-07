@@ -1,5 +1,8 @@
 # Admin Panel - Konzept & Datenbankstruktur
 
+## ⚠️ Important Note
+**Admin pages and all admin functions are ENGLISH ONLY.** No i18n/translations are used for admin pages. This is a design decision to ensure consistency and avoid translation overhead for internal tools.
+
 ## 🎯 Admin Features & Anforderungen
 
 ### 1. **Dashboard Overview**
