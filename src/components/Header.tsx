@@ -66,6 +66,17 @@ export default function Header() {
           
           {user ? (
             <>
+              {/* Admin Link - Only visible to admin users */}
+              {user.role === 'admin' && (
+                <Link href="/admin">
+                  <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Admin Panel">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                    </svg>
+                  </button>
+                </Link>
+              )}
+              
               {/* User Profile Display */}
               <div className="hidden sm:flex items-center gap-2 px-3 py-2 bg-slate-100 rounded-lg">
                 <User size={18} className="text-slate-600" />
@@ -114,6 +125,16 @@ export default function Header() {
               <div className="border-t border-slate-200 pt-3 mt-3">
                 <div className="text-xs text-slate-500 mb-2">{t('login.signedInAs') || 'Signed in as'}</div>
                 <p className="text-sm font-medium text-slate-900 mb-3 truncate">{user.email}</p>
+                
+                {/* Admin Link in Mobile Menu */}
+                {user.role === 'admin' && (
+                  <Link href="/admin" onClick={() => setMobileMenuOpen(false)}>
+                    <span className="text-sm text-blue-600 hover:text-blue-700 py-2 block transition mb-2">
+                      Admin Panel
+                    </span>
+                  </Link>
+                )}
+                
                 <button
                   onClick={handleLogout}
                   className="w-full text-left text-sm text-red-600 hover:text-red-700 py-2 transition"

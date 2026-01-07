@@ -100,5 +100,22 @@
   "footer.securityStandards.description": "Enterprise-grade security with 24/7 monitoring, incident response team, and continuous vulnerability assessments to maintain the highest protection standards.",
   
   "footer.companyInfo": "Nexachron GmbH | Professional Consulting & Digital Solutions | VAT: DE123456789",
-  "footer.legalDisclaimer": "This website and its services are provided on an 'as-is' basis. All content is subject to our terms of service and privacy policy. Unauthorized reproduction or distribution is prohibited."
+  "footer.legalDisclaimer": "This website and its services are provided on an 'as-is' basis. All content is subject to our terms of service and privacy policy. Unauthorized reproduction or distribution is prohibited.",
+  
+  "admin.loading": "Loading admin dashboard...",
+  "admin.title": "Admin Dashboard",
+  "admin.subtitle": "Manage your application and users",
+  "admin.welcome": "Welcome,",
+  "admin.welcomeMessage": "You have full access to the admin panel. Use the options below to manage your application.",
+  "admin.users": "User Management",
+  "admin.usersDescription": "View and manage all registered users in the system",
+  "admin.settings": "Application Settings",
+  "admin.settingsDescription": "Configure application settings and preferences",
+  "admin.analytics": "Analytics",
+  "admin.analyticsDescription": "View detailed analytics and system statistics",
+  "admin.manage": "Manage Users",
+  "admin.configure": "Configure",
+  "admin.view": "View Analytics",
+  "admin.infoTitle": "Admin Access Granted",
+  "admin.infoMessage": "You have access to this admin panel because your account has been assigned the admin role. For security reasons, admin status is managed in the Firestore users collection."
 }

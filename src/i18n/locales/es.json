@@ -100,5 +100,22 @@
   "footer.securityStandards.description": "Seguridad de nivel empresarial con monitoreo 24/7, equipo de respuesta a incidentes y evaluaciones continuas de vulnerabilidades para mantener los más altos estándares de protección.",
   
   "footer.companyInfo": "Nexachron GmbH | Consultoría Profesional y Soluciones Digitales | CIF: DE123456789",
-  "footer.legalDisclaimer": "Este sitio web y sus servicios se proporcionan 'tal como están'. Todo el contenido está sujeto a nuestros términos de servicio y política de privacidad. Se prohíbe la reproducción o distribución no autorizada."
+  "footer.legalDisclaimer": "Este sitio web y sus servicios se proporcionan 'tal como están'. Todo el contenido está sujeto a nuestros términos de servicio y política de privacidad. Se prohíbe la reproducción o distribución no autorizada.",
+  
+  "admin.loading": "Cargando panel de administración...",
+  "admin.title": "Panel de Administración",
+  "admin.subtitle": "Administre su aplicación y usuarios",
+  "admin.welcome": "Bienvenido,",
+  "admin.welcomeMessage": "Tiene acceso completo al panel de administración. Utilice las opciones a continuación para administrar su aplicación.",
+  "admin.users": "Gestión de Usuarios",
+  "admin.usersDescription": "Ver y administrar todos los usuarios registrados en el sistema",
+  "admin.settings": "Configuración de Aplicaciones",
+  "admin.settingsDescription": "Configure los ajustes y preferencias de la aplicación",
+  "admin.analytics": "Análisis",
+  "admin.analyticsDescription": "Ver análisis detallados y estadísticas del sistema",
+  "admin.manage": "Administrar Usuarios",
+  "admin.configure": "Configurar",
+  "admin.view": "Ver Análisis",
+  "admin.infoTitle": "Acceso de Administrador Concedido",
+  "admin.infoMessage": "Tiene acceso a este panel de administración porque su cuenta ha sido asignada al rol de administrador. Por razones de seguridad, el estado de administrador se administra en la colección de usuarios de Firestore."
 }

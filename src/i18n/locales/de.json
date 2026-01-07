@@ -100,5 +100,22 @@
   "footer.securityStandards.description": "Sicherheit auf Unternehmensebene mit 24/7-Überwachung, Incident-Response-Team und kontinuierlichen Schwachstelle-Bewertungen für höchsten Schutz.",
   
   "footer.companyInfo": "Nexachron GmbH | Professionelle Beratung & Digitale Lösungen | USt-ID: DE123456789",
-  "footer.legalDisclaimer": "Diese Website und ihre Dienste werden auf 'so wie besehen'-Basis bereitgestellt. Der gesamte Inhalt unterliegt unseren Nutzungsbedingungen und Datenschutzrichtlinien. Unbefugte Vervielfältigung oder Verbreitung ist verboten."
+  "footer.legalDisclaimer": "Diese Website und ihre Dienste werden auf 'so wie besehen'-Basis bereitgestellt. Der gesamte Inhalt unterliegt unseren Nutzungsbedingungen und Datenschutzrichtlinien. Unbefugte Vervielfältigung oder Verbreitung ist verboten.",
+  
+  "admin.loading": "Admin-Dashboard wird geladen...",
+  "admin.title": "Admin-Dashboard",
+  "admin.subtitle": "Verwalten Sie Ihre Anwendung und Benutzer",
+  "admin.welcome": "Willkommen,",
+  "admin.welcomeMessage": "Sie haben vollständigen Zugriff auf das Admin-Panel. Verwenden Sie die folgenden Optionen, um Ihre Anwendung zu verwalten.",
+  "admin.users": "Benutzerverwaltung",
+  "admin.usersDescription": "Zeigen Sie alle registrierten Benutzer im System an und verwalten Sie diese",
+  "admin.settings": "Anwendungseinstellungen",
+  "admin.settingsDescription": "Konfigurieren Sie Anwendungseinstellungen und Einstellungen",
+  "admin.analytics": "Analytik",
+  "admin.analyticsDescription": "Zeigen Sie detaillierte Analytiken und Systemstatistiken an",
+  "admin.manage": "Benutzer verwalten",
+  "admin.configure": "Konfigurieren",
+  "admin.view": "Analytik anzeigen",
+  "admin.infoTitle": "Admin-Zugriff gewährt",
+  "admin.infoMessage": "Sie haben Zugriff auf dieses Admin-Panel, weil Ihrem Konto die Admin-Rolle zugewiesen wurde. Aus Sicherheitsgründen wird der Admin-Status in der Firestore-Benutzersammlung verwaltet."
 }
